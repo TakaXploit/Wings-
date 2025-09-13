@@ -1,0 +1,33 @@
+name: Deploy Wings
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout kode
+        uses: actions/checkout@v2
+
+      - name: Instal dependensi
+        run: |
+          # Contoh: Menginstal Node.js jika Wings memerlukannya
+          sudo apt-get update
+          sudo apt-get install -y nodejs npm
+
+      - name: Konfigurasi Wings
+        run: |
+          # Salin berkas konfigurasi
+          cp config/wings.conf /etc/wings/config.conf
+          # Atau, gunakan variabel lingkungan GitHub Secrets
+          echo "${{ secrets.WINGS_CONFIG }}" > /etc/wings/config.conf
+
+      - name: Mulai Wings
+        run: |
+          # Contoh: Memulai layanan Wings
+          sudo systemctl start wings
+          
